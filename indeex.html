@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Resource Hub - Learn, Build, Get Hired</title>
+    
+    <!-- GOOGLE VERIFICATION TAG -->
+    <meta name="google-site-verification" content="mvEx-D0XvNb6y4RzX6mVkXd_something" />
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --primary-light: #e0e7ff;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --bg-light: #f9fafb;
+            --bg-white: #ffffff;
+            --border: #e5e7eb;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 6px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 15px rgba(0,0,0,0.1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            color: var(--text-dark);
+            background: var(--bg-light);
+            line-height: 1.6;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 70px;
+            background: var(--bg-white);
+            border-bottom: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+        }
+
+        .logo {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        main {
+            margin-top: 70px;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 80px 24px;
+            text-align: center;
+            min-height: 600px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 40px;
+            opacity: 0.95;
+            max-width: 600px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 14px 32px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--primary);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .features {
+            padding: 80px 24px;
+            background: var(--bg-white);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .features h2 {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 60px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 32px;
+        }
+
+        .feature-card {
+            background: var(--bg-light);
+            padding: 32px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary);
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .feature-card h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+            color: var(--text-dark);
+        }
+
+        .feature-card p {
+            color: var(--text-light);
+            font-size: 14px;
+        }
+
+        .section-header {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 24px 40px;
+        }
+
+        .section-header h2 {
+            font-size: 32px;
+            margin-bottom: 12px;
+            color: var(--text-dark);
+        }
+
+        .section-header p {
+            color: var(--text-light);
+            font-size: 16px;
+        }
+
+        .search-section {
+            background: var(--bg-white);
+            padding: 0 24px 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .search-box input,
+        .search-box select {
+            padding: 12px 16px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: all 0.3s;
+            min-width: 200px;
+        }
+
+        .search-box input:focus,
+        .search-box select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-light);
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background: var(--bg-white);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary);
+        }
+
+        .card h3 {
+            font-size: 18px;
+            margin-bottom: 12px;
+            color: var(--text-dark);
+        }
+
+        .card-meta {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge.success {
+            background: #d1fae5;
+            color: var(--success);
+        }
+
+        .card p {
+            color: var(--text-light);
+            font-size: 14px;
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+
+        .card-footer {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+        }
+
+        .tag {
+            background: var(--bg-light);
+            color: var(--text-light);
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        .card-link {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 12px;
+            transition: all 0.3s;
+        }
+
+        .card-link:hover {
+            background: var(--primary-dark);
+            transform: translateX(4px);
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-light);
+        }
+
+        .contact {
+            background: var(--bg-white);
+            padding: 80px 24px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact h2 {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .contact > p {
+            text-align: center;
+            color: var(--text-light);
+            margin-bottom: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-light);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 14px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .form-submit:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .form-submit:disabled {
+            background: #d1d5db;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .form-message {
+            padding: 14px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+            font-weight: 500;
+        }
+
+        .form-message.success {
+            background: #d1fae5;
+            color: var(--success);
+            border: 1px solid var(--success);
+            display: block;
+        }
+
+        .form-message.error {
+            background: #fee2e2;
+            color: var(--danger);
+            border: 1px solid var(--danger);
+            display: block;
+        }
+
+        footer {
+            background: var(--text-dark);
+            color: white;
+            padding: 40px 24px;
+            text-align: center;
+        }
+
+        footer a {
+            color: var(--primary-light);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 16px;
+            }
+
+            .nav-links {
+                gap: 16px;
+            }
+
+            .hero {
+                padding: 60px 24px;
+                min-height: 500px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .search-box input,
+            .search-box select {
+                min-width: 100%;
+            }
+
+            .results-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="#" class="logo">📚 Student Resource Hub</a>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#notes">Notes</a></li>
+                <li><a href="#courses">Courses</a></li>
+                <li><a href="#jobs">Jobs</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>Learn. Build. Get Hired.</h1>
+            <p>The complete platform for students. Free courses, study notes, real job opportunities, and internships from top companies.</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="document.getElementById('notes').scrollIntoView({behavior: 'smooth'})">Get Study Notes</button>
+                <button class="btn btn-secondary" onclick="document.getElementById('courses').scrollIntoView({behavior: 'smooth'})">Explore Free Courses</button>
+                <button class="btn btn-secondary" onclick="document.getElementById('jobs').scrollIntoView({behavior: 'smooth'})">Find Jobs & Internships</button>
+            </div>
+        </section>
+
+        <section class="features">
+            <h2>Why Choose Us?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📖</div>
+                    <h3>Well-Organized Notes</h3>
+                    <p>Clear, structured study materials for every subject. Download, learn offline, ace exams.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎓</div>
+                    <h3>100% Free Courses</h3>
+                    <p>Industry-approved courses from Coursera, Udemy, freeCodeCamp. No hidden fees.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💼</div>
+                    <h3>Real Job Listings</h3>
+                    <p>Internships and jobs from Google, Amazon, Microsoft, Flipkart, TCS, and 500+ companies.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔍</div>
+                    <h3>Powerful Search</h3>
+                    <p>Find exactly what you need. Filter by skill, location, experience level, salary.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="notes">
+            <div class="section-header">
+                <h2>📚 Study Notes & Materials</h2>
+                <p>Comprehensive notes for programming, databases, algorithms, and more</p>
+            </div>
+            <div class="search-section">
+                <div class="search-box">
+                    <input type="text" id="notesSearch" placeholder="Search notes (Java, Python, DSA, DBMS...)">
+                </div>
+                <div id="notesResults" class="results-grid"></div>
+            </div>
+        </section>
+
+        <section id="courses">
+            <div class="section-header">
+                <h2>🎓 Free Online Courses</h2>
+                <p>Learn from industry experts. Enroll in thousands of free courses today.</p>
+            </div>
+            <div class="search-section">
+                <div class="search-box">
+                    <input type="text" id="coursesSearch" placeholder="Search courses (React, Python, Web Dev...)">
+                    <select id="categoryFilter">
+                        <option value="">All Categories</option>
+                        <option value="Programming">Programming</option>
+                        <option value="Development">Web Development</option>
+                        <option value="Design">Design</option>
+                        <option value="Data Science">Data Science</option>
+                    </select>
+                </div>
+                <div id="coursesResults" class="results-grid"></div>
+            </div>
+        </section>
+
+        <section id="jobs">
+            <div class="section-header">
+                <h2>💼 Jobs & Internships</h2>
+                <p>Apply to roles at top companies. Remote, on-site, and hybrid positions available.</p>
+            </div>
+            <div class="search-section">
+                <div class="search-box">
+                    <input type="text" id="jobsSearch" placeholder="Search roles or companies...">
+                    <select id="locationFilter">
+                        <option value="">All Locations</option>
+                        <option value="Remote">Remote</option>
+                        <option value="Bangalore">Bangalore</option>
+                        <option value="Chennai">Chennai</option>
+                        <option value="Mumbai">Mumbai</option>
+                        <option value="Hyderabad">Hyderabad</option>
+                    </select>
+                    <select id="typeFilter">
+                        <option value="">All Types</option>
+                        <option value="Internship">Internships</option>
+                        <option value="Job">Full-Time Jobs</option>
+                    </select>
+                </div>
+                <div id="jobsResults" class="results-grid"></div>
+            </div>
+        </section>
+
+        <section id="contact" class="contact">
+            <h2>Get in Touch</h2>
+            <p>Have questions? Send us a message. We'll respond within 24 hours.</p>
+            <form id="contactForm">
+                <div class="form-message" id="formMessage"></div>
+                
+                <div class="form-group">
+                    <label class="form-label">Your Name</label>
+                    <input type="text" id="name" class="form-input" placeholder="John Doe" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" id="email" class="form-input" placeholder="john@example.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Message</label>
+                    <textarea id="message" class="form-textarea" placeholder="Your message here..." required></textarea>
+                </div>
+
+                <button type="submit" class="form-submit">Send Message</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 <strong>Student Resource Hub</strong>. Your complete platform for learning and career growth.</p>
+        <p>Made with ❤️ for students everywhere</p>
+    </footer>
+
+    <script>
+        const notesData = [
+            {id:1,title:"Java Core Concepts",category:"Programming",description:"OOP principles, SOLID design patterns, exception handling, collections framework",topics:["Classes","Objects","Inheritance","Polymorphism","Collections"],link:"https://docs.oracle.com/javase/tutorial/",difficulty:"Beginner"},
+            {id:2,title:"Python Complete Guide",category:"Programming",description:"From basics to advanced. Lists, dictionaries, functions, decorators, async programming",topics:["Syntax","Data Structures","Functions","Modules","Async"],link:"https://www.python.org/doc/",difficulty:"Beginner"},
+            {id:3,title:"Data Structures & Algorithms",category:"Computer Science",description:"Arrays, linked lists, trees, graphs, sorting, searching. Problem-solving patterns.",topics:["Arrays","Trees","Graphs","Sorting","BFS/DFS"],link:"https://www.geeksforgeeks.org/data-structures/",difficulty:"Advanced"},
+            {id:4,title:"Database Management (DBMS & SQL)",category:"Databases",description:"Relational databases, SQL queries, normalization, indexing, transactions",topics:["SQL","Normalization","Indexing","Transactions","Joins"],link:"https://www.w3schools.com/sql/",difficulty:"Intermediate"},
+            {id:5,title:"Web Development Essentials",category:"Web Development",description:"HTML5, CSS3, responsive design, CSS Grid, Flexbox, BEM methodology",topics:["HTML5","CSS3","Responsive","Flexbox","Grid"],link:"https://developer.mozilla.org/en-US/docs/Web/",difficulty:"Beginner"},
+            {id:6,title:"JavaScript Advanced Topics",category:"Programming",description:"ES6+, async/await, promises, closures, this binding, prototypal inheritance",topics:["ES6+","Async/Await","Closures","Promises","Prototypes"],link:"https://javascript.info/",difficulty:"Intermediate"},
+            {id:7,title:"React.js Complete Guide",category:"Web Development",description:"Components, hooks, state management, context API, performance optimization",topics:["JSX","Hooks","State","Props","Context"],link:"https://react.dev/",difficulty:"Intermediate"},
+            {id:8,title:"Node.js & Express Backend",category:"Backend",description:"REST APIs, middleware, authentication, database integration, deployment",topics:["Express","Routing","Auth","Middleware","Deployment"],link:"https://nodejs.org/docs/",difficulty:"Intermediate"},
+            {id:9,title:"MongoDB NoSQL Database",category:"Databases",description:"Document model, CRUD operations, aggregation pipeline, indexing strategies",topics:["Collections","CRUD","Aggregation","Indexing","Schemas"],link:"https://docs.mongodb.com/",difficulty:"Intermediate"},
+            {id:10,title:"System Design & Architecture",category:"Computer Science",description:"Scalability, load balancing, caching, databases, microservices patterns",topics:["Scalability","Databases","Caching","Microservices","Design Patterns"],link:"https://www.educative.io/courses/grokking-the-system-design-interview",difficulty:"Advanced"},
+            {id:11,title:"Git & GitHub Mastery",category:"Tools",description:"Version control, branching strategies, collaboration, pull requests, CI/CD",topics:["Commits","Branches","Merging","Rebasing","GitHub Workflows"],link:"https://git-scm.com/doc",difficulty:"Beginner"},
+            {id:12,title:"UI/UX Design Principles",category:"Design",description:"User research, wireframing, prototyping, design systems, usability testing",topics:["Figma","User Research","Typography","Colors","Accessibility"],link:"https://www.nngroup.com/articles/",difficulty:"Beginner"}
+        ];
+
+        const coursesData = [
+            {id:1,name:"Java Programming Masterclass",platform:"Udemy",category:"Programming",description:"Complete Java from beginner to advanced. 50+ hours of video content.",instructor:"Tim Buchalka",link:"https://www.udemy.com/course/java-the-complete-java-developer-course/",rating:4.6,students:"1.2M",duration:"50 hours",free:true},
+            {id:2,name:"Python for Everybody",platform:"Coursera",category:"Programming",description:"Learn Python programming from Dr. Charles Severance. Perfect for beginners.",instructor:"Dr. Charles Severance",link:"https://www.coursera.org/specializations/python",rating:4.8,students:"3M",duration:"8 months",free:true},
+            {id:3,name:"The Complete JavaScript Course 2024",platform:"Udemy",category:"Development",description:"Master JavaScript ES6+, DOM manipulation, and modern web development.",instructor:"Jonas Schmedtmann",link:"https://www.udemy.com/course/the-complete-javascript-course/",rating:4.7,students:"1.8M",duration:"69 hours",free:true},
+            {id:4,name:"Responsive Web Design",platform:"freeCodeCamp",category:"Development",description:"Learn HTML, CSS, and Flexbox. Build beautiful, responsive websites.",instructor:"freeCodeCamp Team",link:"https://www.freecodecamp.org/learn/responsive-web-design/",rating:4.9,students:"2.5M",duration:"300 hours",free:true},
+            {id:5,name:"SQL for Data Analysis",platform:"Coursera",category:"Data Science",description:"Master SQL: queries, joins, subqueries, and data analysis techniques.",instructor:"Google Career Certificates",link:"https://www.coursera.org/learn/google-analytics",rating:4.7,students:"800K",duration:"4 weeks",free:true},
+            {id:6,name:"The Web Developer Bootcamp 2024",platform:"Udemy",category:"Development",description:"Full-stack web development: HTML, CSS, JS, React, Node.js, MongoDB.",instructor:"Colt Steele",link:"https://www.udemy.com/course/the-web-developer-bootcamp/",rating:4.7,students:"2.2M",duration:"70 hours",free:true},
+            {id:7,name:"React - The Complete Guide",platform:"Udemy",category:"Development",description:"Learn React from scratch. Hooks, context, routing, performance optimization.",instructor:"Maximilian Schwarzmüller",link:"https://www.udemy.com/course/react-the-complete-guide-incl-redux/",rating:4.6,students:"1.5M",duration:"48 hours",free:true},
+            {id:8,name:"Node.js & Express Complete Course",platform:"freeCodeCamp",category:"Backend",description:"Build REST APIs with Node.js and Express. Authentication, databases included.",instructor:"John Smilga",link:"https://www.freecodecamp.org/learn/back-end-development-and-apis/",rating:4.8,students:"1.2M",duration:"300 hours",free:true},
+            {id:9,name:"Machine Learning with Python",platform:"Udemy",category:"Data Science",description:"ML algorithms, scikit-learn, deep learning, TensorFlow, real-world projects.",instructor:"Jose Portilla",link:"https://www.udemy.com/course/python-for-machine-learning/",rating:4.5,students:"900K",duration:"22 hours",free:true},
+            {id:10,name:"Google IT Support Professional",platform:"Coursera",category:"Programming",description:"IT fundamentals, system administration, networking, troubleshooting.",instructor:"Google",link:"https://www.coursera.org/professional-certificates/google-it-support",rating:4.6,students:"1.5M",duration:"6 months",free:true},
+            {id:11,name:"Design Systems Mastery",platform:"freeCodeCamp",category:"Design",description:"Create scalable design systems. Components, patterns, documentation.",instructor:"Addy Osmani",link:"https://www.freecodecamp.org/news/design-systems/",rating:4.7,students:"500K",duration:"40 hours",free:true},
+            {id:12,name:"Database Design Fundamentals",platform:"Coursera",category:"Data Science",description:"Relational database design, normalization, performance optimization.",instructor:"University of Colorado",link:"https://www.coursera.org/learn/database-design-postgresql",rating:4.6,students:"600K",duration:"5 weeks",free:true}
+        ];
+
+        const jobsData = [
+            {id:1,role:"Software Development Intern",company:"Google",type:"Internship",location:"Remote",stipend:"₹50,000/month",duration:"3-6 months",skills:["Python","JavaScript","System Design"],description:"Work on Google's backend systems. Learn world-class engineering practices.",link:"https://careers.google.com/jobs/results/",posted:"2 days ago"},
+            {id:2,role:"Full-Stack Developer",company:"Amazon",type:"Job",location:"Bangalore",salary:"₹8-12 LPA",duration:"Permanent",skills:["React","Node.js","AWS","System Design"],description:"Build scalable web applications for millions of Amazon customers worldwide.",link:"https://www.amazon.jobs/en-in/",posted:"5 days ago"},
+            {id:3,role:"Frontend Engineer Intern",company:"Flipkart",type:"Internship",location:"Bangalore",stipend:"₹40,000/month",duration:"6 months",skills:["React","CSS","JavaScript"],description:"Build user interfaces for India's largest e-commerce platform.",link:"https://www.flipkart.careers/",posted:"1 week ago"},
+            {id:4,role:"Data Science Intern",company:"Microsoft",type:"Internship",location:"Remote",stipend:"₹60,000/month",duration:"3-6 months",skills:["Python","Machine Learning","SQL"],description:"Work on ML models and AI research with Microsoft's data science team.",link:"https://careers.microsoft.com/us/en/internships",posted:"3 days ago"},
+            {id:5,role:"Backend Engineer",company:"TCS",type:"Job",location:"Hyderabad",salary:"₹6-8 LPA",duration:"Permanent",skills:["Java","Spring Boot","Microservices","SQL"],description:"Develop scalable backend systems for enterprise clients globally.",link:"https://www.tcs.com/careers",posted:"1 week ago"},
+            {id:6,role:"UI/UX Design Intern",company:"Adobe",type:"Internship",location:"Remote",stipend:"₹45,000/month",duration:"4 months",skills:["Figma","User Research","Design Systems"],description:"Design user experiences for Adobe's creative cloud products.",link:"https://www.adobe.com/careers/",posted:"4 days ago"},
+            {id:7,role:"DevOps Engineer",company:"HCL Technologies",type:"Job",location:"Chennai",salary:"₹7-10 LPA",duration:"Permanent",skills:["Docker","Kubernetes","AWS","CI/CD"],description:"Manage cloud infrastructure and implement CI/CD pipelines.",link:"https://www.hcltech.com/careers",posted:"5 days ago"},
+            {id:8,role:"QA Automation Intern",company:"Infosys",type:"Internship",location:"Pune",stipend:"₹35,000/month",duration:"6 months",skills:["Selenium","Java","API Testing"],description:"Write automation tests for enterprise software applications.",link:"https://www.infosys.com/careers",posted:"1 week ago"},
+            {id:9,role:"Android Developer",company:"Paytm",type:"Job",location:"Noida",salary:"₹8-11 LPA",duration:"Permanent",skills:["Kotlin","Java","Android SDK","Firebase"],description:"Build mobile payment apps used by millions of Indians daily.",link:"https://www.paytm.com/careers",posted:"2 days ago"},
+            {id:10,role:"Cybersecurity Intern",company:"IBM",type:"Internship",location:"Remote",stipend:"₹55,000/month",duration:"4-6 months",skills:["Linux","Networking","Python"],description:"Learn cybersecurity from industry experts at IBM.",link:"https://www.ibm.com/careers",posted:"3 days ago"},
+            {id:11,role:"Database Administrator",company:"Cognizant",type:"Job",location:"Bangalore",salary:"₹6-9 LPA",duration:"Permanent",skills:["SQL","Oracle","MongoDB","Performance Tuning"],description:"Manage databases for multinational enterprise clients.",link:"https://www.cognizant.com/careers",posted:"4 days ago"},
+            {id:12,role:"Product Manager Intern",company:"Swiggy",type:"Internship",location:"Bangalore",stipend:"₹50,000/month",duration:"3 months",skills:["Analytics","User Research","SQL"],description:"Shape the future of India's biggest food delivery platform.",link:"https://www.swiggycareers.com/",posted:"5 days ago"}
+        ];
+
+        function searchNotes(query) {const term=query.toLowerCase();return notesData.filter(note=>note.title.toLowerCase().includes(term)||note.description.toLowerCase().includes(term)||note.topics.some(t=>t.toLowerCase().includes(term)));}
+        function searchCourses(query,category) {let results=coursesData;if(query){const term=query.toLowerCase();results=results.filter(course=>course.name.toLowerCase().includes(term)||course.description.toLowerCase().includes(term));}if(category){results=results.filter(c=>c.category===category);}return results;}
+        function searchJobs(query,location,type) {let results=jobsData;if(query){const term=query.toLowerCase();results=results.filter(job=>job.role.toLowerCase().includes(term)||job.company.toLowerCase().includes(term));}if(location){results=results.filter(j=>j.location===location);}if(type){results=results.filter(j=>j.type===type);}return results;}
+
+        function displayNotes(items) {const html=items.length?items.map(note=>`<div class="card"><div class="card-meta"><span class="badge">${note.category}</span><span class="badge success">${note.difficulty}</span></div><h3>${note.title}</h3><p>${note.description}</p><div class="card-footer">${note.topics.map(t=>`<span class="tag">${t}</span>`).join('')}</div><a href="${note.link}" target="_blank" class="card-link">Study Now →</a></div>`).join(''):'<div class="no-results"><h3>No notes found</h3><p>Try searching for "Python", "Java", "DSA", or "DBMS"</p></div>';document.getElementById('notesResults').innerHTML=html;}
+        function displayCourses(items) {const html=items.length?items.map(course=>`<div class="card"><div class="card-meta"><span class="badge">${course.platform}</span><span class="badge success">Free</span></div><h3>${course.name}</h3><p>${course.description}</p><p><strong>By: ${course.instructor}</strong></p><p>⭐ ${course.rating}/5 • ${course.students} students • ${course.duration}</p><a href="${course.link}" target="_blank" class="card-link">Enroll Now →</a></div>`).join(''):'<div class="no-results"><h3>No courses found</h3><p>Try searching for "React", "Python", "JavaScript", or "Web Dev"</p></div>';document.getElementById('coursesResults').innerHTML=html;}
+        function displayJobs(items) {const html=items.length?items.map(job=>`<div class="card"><div class="card-meta"><span class="badge">${job.type}</span><span class="badge success">${job.location}</span></div><h3>${job.role}</h3><p><strong>${job.company}</strong></p><p>${job.description}</p><p><strong>${job.salary||job.stipend}</strong> • ${job.duration}</p><div class="card-footer">${job.skills.map(s=>`<span class="tag">${s}</span>`).join('')}</div><a href="${job.link}" target="_blank" class="card-link">Apply Now →</a></div>`).join(''):'<div class="no-results"><h3>No jobs found</h3><p>Try searching by role or company name</p></div>';document.getElementById('jobsResults').innerHTML=html;}
+
+        document.getElementById('notesSearch').addEventListener('input',e=>{displayNotes(searchNotes(e.target.value));});
+        document.getElementById('coursesSearch').addEventListener('input',e=>{const category=document.getElementById('categoryFilter').value;displayCourses(searchCourses(e.target.value,category));});
+        document.getElementById('categoryFilter').addEventListener('change',e=>{const query=document.getElementById('coursesSearch').value;displayCourses(searchCourses(query,e.target.value));});
+        document.getElementById('jobsSearch').addEventListener('input',e=>{const location=document.getElementById('locationFilter').value;const type=document.getElementById('typeFilter').value;displayJobs(searchJobs(e.target.value,location,type));});
+        document.getElementById('locationFilter').addEventListener('change',e=>{const query=document.getElementById('jobsSearch').value;const type=document.getElementById('typeFilter').value;displayJobs(searchJobs(query,e.target.value,type));});
+        document.getElementById('typeFilter').addEventListener('change',e=>{const query=document.getElementById('jobsSearch').value;const location=document.getElementById('locationFilter').value;displayJobs(searchJobs(query,location,e.target.value));});
+
+        const GOOGLE_SCRIPT_URL='https://script.google.com/macros/s/AKfycbyJrVi_2uG-iYwT7b1CAd5dhHdmDlrVeCtoZIwxvchZ310DDA669X31BqoNZk6XRrPiuQ/exec';
+        document.getElementById('contactForm').addEventListener('submit',async e=>{e.preventDefault();const name=document.getElementById('name').value.trim();const email=document.getElementById('email').value.trim();const message=document.getElementById('message').value.trim();const btn=document.querySelector('.form-submit');const msg=document.getElementById('formMessage');if(!name||!email||!message){msg.textContent='❌ Please fill all fields';msg.className='form-message error';return;}const emailRegex=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;if(!emailRegex.test(email)){msg.textContent='❌ Invalid email address';msg.className='form-message error';return;}btn.disabled=true;btn.textContent='Sending...';try{await fetch(GOOGLE_SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,email,message})});document.getElementById('contactForm').reset();msg.textContent='✅ Message sent! We\'ll reply within 24 hours.';msg.className='form-message success';}catch(err){msg.textContent='❌ Error sending message. Please try again.';msg.className='form-message error';}finally{btn.disabled=false;btn.textContent='Send Message';}});
+
+        window.addEventListener('load',()=>{displayNotes(notesData);displayCourses(coursesData);displayJobs(jobsData);});
+    </script>
+</body>
+</html>
